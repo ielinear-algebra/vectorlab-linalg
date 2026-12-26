@@ -1,3 +1,9 @@
+"""Geometric transformation matrices and their application to images.
+
+All matrices are built in Cartesian coordinates (y axis pointing up) with the
+origin at the image center. When applied to an image they are converted to
+pixel coordinates (y axis pointing down) automatically.
+"""
 from __future__ import annotations
 
 import cv2
@@ -22,10 +28,10 @@ SHEARS = [SHEAR_H, SHEAR_V]
 
 MAX_SIDE = 700
 MAX_CANVAS_PIXELS = 12_000_000
-FRAME_COLOR = (20, 184, 166, 255)
+FRAME_COLOR = (229, 48, 26, 255)
 
 
-# matrices
+# ---------- matrices ----------
 
 def build_matrix(kind: str, **p) -> np.ndarray:
     if kind == ROTATION:
@@ -77,7 +83,7 @@ def symbolic_latex(kind: str, m: np.ndarray, **p) -> str:
     return matrix_latex(m)
 
 
-# images
+# ---------- images ----------
 
 def sample_image_array(w: int = 600, h: int = 400) -> np.ndarray:
     """Landscape-style sample image, deliberately asymmetric so every transformation is easy to see."""
@@ -93,6 +99,7 @@ def sample_image_array(w: int = 600, h: int = 400) -> np.ndarray:
     d.rectangle((60, 310, 140, 370), fill=(180, 83, 9))
     d.polygon([(50, 310), (100, 270), (150, 310)], fill=(127, 29, 29))
     d.rectangle((90, 335, 110, 370), fill=(250, 250, 250))
+    # letter F as an orientation marker
     d.rectangle((20, 20, 34, 90), fill="white")
     d.rectangle((20, 20, 70, 34), fill="white")
     d.rectangle((20, 52, 56, 64), fill="white")
@@ -116,6 +123,7 @@ def apply_to_image(img: np.ndarray, m: np.ndarray, show_frame: bool = True) -> n
     h, w = img.shape[:2]
     cx, cy = w / 2.0, h / 2.0
 
+    # pixel (u, v) -> Cartesian (x, y) = (u - cx, cy - v)
     c = np.array([[1.0, 0.0, -cx], [0.0, -1.0, cy], [0.0, 0.0, 1.0]])
     m_pix = np.linalg.inv(c) @ m @ c
 

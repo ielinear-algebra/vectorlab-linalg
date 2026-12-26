@@ -6,17 +6,19 @@ import plotly.graph_objects as go
 
 EPS = 1e-12
 
-SKY = "#38BDF8"
-AMBER = "#FBBF24"
-TEAL = "#2DD4BF"
-ROSE = "#FB7185"
-VIOLET = "#A78BFA"
+BLUE = "#2F5BEA"
+AMBER = "#F5A524"
+ACCENT = "#E5301A"
+PURPLE = "#7C3AED"
+GREEN = "#0E9F8E"
 FONT = "Inter, system-ui, sans-serif"
-GRID = "rgba(148,163,184,0.12)"
-ZERO_LINE = "rgba(148,163,184,0.45)"
+INK = "#181825"
+MUTED = "#59575C"
+GRID = "rgba(24,24,37,0.08)"
+ZERO_LINE = "rgba(24,24,37,0.38)"
 
-GRID_3D = "#26334F"
-ZERO_3D = "#51607F"
+GRID_3D = "#E6DED4"
+ZERO_3D = "#8E8578"
 
 PLOT_CONFIG = {"displaylogo": False, "modeBarButtonsToRemove": ["lasso2d", "select2d"]}
 
@@ -155,16 +157,16 @@ def build_figure(dim: int, arrows: list, lines: list | None = None, mesh: np.nda
                 name=ln["name"], showlegend=bool(ln["name"]), hoverinfo="skip",
             ))
         axis = dict(range=rng, gridcolor=GRID, zeroline=True, zerolinecolor=ZERO_LINE, zerolinewidth=1.5,
-                    showline=False, tickfont=dict(size=11, color="#8B98B3"))
-        fig.update_xaxes(title=dict(text="x", font=dict(color="#8B98B3")), **axis)
-        fig.update_yaxes(title=dict(text="y", font=dict(color="#8B98B3")), scaleanchor="x", scaleratio=1, **axis)
+                    showline=False, tickfont=dict(size=11, color=MUTED))
+        fig.update_xaxes(title=dict(text="x", font=dict(color=MUTED)), **axis)
+        fig.update_yaxes(title=dict(text="y", font=dict(color=MUTED)), scaleanchor="x", scaleratio=1, **axis)
     else:
         cone_len = 0.09 * (rng[1] - rng[0])
         if mesh is not None:
             fig.add_trace(go.Mesh3d(
                 x=mesh[:, 0], y=mesh[:, 1], z=mesh[:, 2],
                 i=[0, 0], j=[1, 2], k=[2, 3],
-                color=TEAL, opacity=0.2, name="Parallelogram",
+                color=ACCENT, opacity=0.2, name="Parallelogram",
                 showlegend=True, hoverinfo="skip",
             ))
         for ar in arrows:
@@ -177,7 +179,7 @@ def build_figure(dim: int, arrows: list, lines: list | None = None, mesh: np.nda
                 name=ln["name"], showlegend=bool(ln["name"]), hoverinfo="skip",
             ))
         axis = dict(range=rng, gridcolor=GRID_3D, zerolinecolor=ZERO_3D, showbackground=False,
-                    showspikes=False, nticks=6, tickfont=dict(size=10, color="#8B98B3"))
+                    showspikes=False, nticks=6, tickfont=dict(size=10, color=MUTED))
         fig.update_layout(scene=dict(
             xaxis=dict(title="x", **axis),
             yaxis=dict(title="y", **axis),
@@ -187,14 +189,14 @@ def build_figure(dim: int, arrows: list, lines: list | None = None, mesh: np.nda
         ))
 
     fig.update_layout(
-        template="plotly_dark",
-        font=dict(family=FONT, color="#CBD5E1"),
+        template="plotly_white",
+        font=dict(family=FONT, color=INK),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         height=580,
         margin=dict(l=10, r=10, t=20, b=80),
         legend=dict(orientation="h", yanchor="top", y=-0.14 if dim == 2 else -0.02, xanchor="center", x=0.5,
                     bgcolor="rgba(0,0,0,0)", font=dict(size=12)),
-        hoverlabel=dict(bgcolor="#0F172A", bordercolor="#1F2B47", font=dict(family=FONT, size=12)),
+        hoverlabel=dict(bgcolor="#FFFFFF", bordercolor="#E6DED4", font=dict(family=FONT, size=12, color=INK)),
     )
     return fig

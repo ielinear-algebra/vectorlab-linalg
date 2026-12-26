@@ -1,3 +1,4 @@
+"""Pure vector operations (no Streamlit dependency)."""
 from __future__ import annotations
 
 import numpy as np
@@ -92,10 +93,10 @@ def arc_points(a: np.ndarray, b: np.ndarray, radius: float, n: int = 40):
     return radius * (w1[:, None] * ua + w2[:, None] * ub)
 
 
-# display formatting
+# ---------- display formatting ----------
 
 def fmt_number(x: float, digits: int = 4) -> str:
-    x = round(float(x), digits) + 0.0  
+    x = round(float(x), digits) + 0.0  # + 0.0 turns -0.0 into 0.0
     return f"{x:g}"
 
 
