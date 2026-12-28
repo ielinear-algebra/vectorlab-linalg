@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<!--
+  Source of VectorLab-User-Guide.pdf.
+  To add the live link: replace the element with id="live-url" with
+    <a href="https://YOUR-APP.streamlit.app">https://YOUR-APP.streamlit.app</a>
+  then open this file in Edge or Chrome, press Ctrl+P, turn on "Background graphics", and save as PDF.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vector Lab User Guide</title>
+<style>
+@font-face { font-family: Anton; src: url(../vendor/fonts/Anton-Regular.woff2) format("woff2"); }
+@font-face { font-family: Bricolage; src: url(../vendor/fonts/BricolageGrotesque.woff2) format("woff2"); font-weight: 400 800; }
+@page { size: A4; margin: 18mm 18mm 20mm;
+  @bottom-left { content: "Vector Lab User Guide"; font: 8.5pt Bricolage, sans-serif; color: #59575C; }
+  @bottom-right { content: counter(page); font: 8.5pt Bricolage, sans-serif; color: #59575C; } }
+@page cover { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 10.5pt/1.5 Bricolage, "Segoe UI", sans-serif; color: #181825; }
+.cover { page: cover; width: 210mm; height: 297mm; padding: 24mm 20mm 20mm; background: linear-gradient(160deg, #F03A20, #C90A05); color: #fff; display: flex; flex-direction: column; break-after: page; }
+.cover img { width: 62mm; }
+.cover h1 { font: 400 64pt/1.08 Anton, sans-serif; text-transform: uppercase; margin: 44mm 0 8mm; }
+.cover .sub { font-size: 17pt; line-height: 1.4; max-width: 140mm; margin: 0; }
+.cover .by { margin-top: auto; font-size: 11.5pt; line-height: 1.6; }
+section { break-before: page; }
+section.first, section.flow { break-before: auto; }
+section.flow { margin-top: 9mm; }
+h2 { font-size: 23pt; line-height: 1.15; font-weight: 800; margin: 0 0 4mm; letter-spacing: -.02em; }
+h3 { font-size: 13pt; line-height: 1.3; font-weight: 700; margin: 6mm 0 1.5mm; }
+h2, h3 { break-after: avoid; }
+p { margin: 0 0 2.5mm; }
+a { color: #B80F05; }
+ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+li { margin-bottom: 1.2mm; }
+code, pre { font-family: Consolas, "Cascadia Mono", Menlo, monospace; }
+code { font-size: .94em; background: #FAEEE7; padding: 0 1mm; border-radius: 1mm; }
+pre { background: #181825; color: #FFFDF9; font-size: 9.8pt; line-height: 1.5; padding: 3mm 4mm; border-radius: 2mm; margin: 1.5mm 0 3mm; white-space: pre-wrap; break-inside: avoid; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.8pt; line-height: 1.4; }
+th { text-align: left; font-weight: 700; border-bottom: 1.5pt solid #181825; padding: 1.6mm 3mm 1.6mm 0; }
+td { border-bottom: .5pt solid #D9CFC8; padding: 1.8mm 3mm 1.8mm 0; vertical-align: top; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+.nw { white-space: nowrap; }
+figure { margin: 3mm 0 4mm; break-inside: avoid; }
+figure img { display: block; width: 100%; border: .5pt solid #D9CFC8; border-radius: 2mm; }
+figcaption { font-size: 9pt; color: #59575C; margin-top: 1.5mm; }
+.note { background: #FAEEE7; border-radius: 2mm; padding: 3mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.todo { background: #FFE45C; padding: .5mm 1.5mm; font-weight: 700; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.two > div { min-width: 0; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <img src="../assets/president_university_logo.png" alt="President University">
+  <h1>Vector Lab<br>User Guide</h1>
+  <p class="sub">What the project is, where to find it, how to run it on your own computer, and how to use it.</p>
+  <div class="by"><strong>Linear Algebra Final Project</strong><br>Ataya Jireh Baliem Mauri<br>Fladira Nuri Nazwa<br>Raymond Chandra Sakti</div>
+</div>
+
+<section class="first">
+  <h2>1. What Vector Lab is</h2>
+  <p>Vector Lab Linear Engineering is a web app for learning linear algebra by seeing it. You type in vectors or upload an image, and the app draws the result and shows the math behind it. It has three pages:</p>
+  <table>
+    <tr><td class="nw"><strong>Home</strong></td><td>Introduces the project and the team, with a small matrix demo you can play with.</td></tr>
+    <tr><td class="nw"><strong>Vector Operations</strong></td><td>Eight operations on vectors, each with a graph, the formula and the calculation step by step.</td></tr>
+    <tr><td class="nw"><strong>Geometric Transformations</strong></td><td>Rotates, scales, reflects, shears or moves an image using a 3 × 3 matrix.</td></tr>
+  </table>
+  <figure><img src="images/home.png" alt="The Vector Lab Home page"><figcaption>The Home page. Use the two buttons to open a tool, or scroll down to read about the project.</figcaption></figure>
+</section>
+
+<section>
+  <h2>2. Where to find everything</h2>
+  <table>
+    <thead><tr><th>What</th><th>Where</th></tr></thead>
+    <tr><td class="nw"><strong>Live app</strong></td><td><span class="todo" id="live-url">Link to be added</span><br>Hosted on Streamlit Community Cloud. Opens in a browser, with nothing to install.</td></tr>
+    <tr><td class="nw"><strong>Project files</strong></td><td><a href="https://github.com/ielinear-algebra/vectorlab-linalg">https://github.com/ielinear-algebra/vectorlab-linalg</a><br>The public GitHub repository that stores all the code. Anyone can view and download it.</td></tr>
+    <tr><td class="nw"><strong>Your own copy</strong></td><td><a href="http://localhost:8501">http://localhost:8501</a><br>Works only on your computer, and only while the app is running there (section 3).</td></tr>
+  </table>
+  <div class="note"><strong>Which one do I need?</strong> To use the app, open the live app and go to section 4. To run it on your own computer or change the code, continue with section 3.</div>
+</section>
+
+<section class="flow">
+  <h2>3. Run it on your computer</h2>
+  <p>You need an internet connection for the setup, and about 1 GB of free disk space. You will type commands into a terminal: <strong>PowerShell</strong> on Windows, or <strong>Terminal</strong> on macOS and Linux. Press Enter after each command and wait for it to finish.</p>
+
+  <h3>Step 1. Install Python</h3>
+  <p>Download Python from <a href="https://www.python.org/downloads/">python.org/downloads</a>. Use version 3.11 or newer; this guide was tested with 3.12. On Windows, tick <strong>Add python.exe to PATH</strong> on the installer's first screen. Then open a new terminal and check it:</p>
+  <pre>python --version</pre>
+  <p>On macOS and Linux, type <code>python3 --version</code>.</p>
+
+  <h3>Step 2. Download the project</h3>
+  <p><strong>Without Git (easiest):</strong> open the <a href="https://github.com/ielinear-algebra/vectorlab-linalg">GitHub page</a>, click the green <strong>Code</strong> button, choose <strong>Download ZIP</strong>, and extract the file. In the terminal, type <code>cd</code> and a space, drag the extracted folder into the window, and press Enter. Choose the folder that directly contains <code>app.py</code>.</p>
+  <p><strong>With Git:</strong> if you have <a href="https://git-scm.com/downloads">Git</a> installed, run:</p>
+  <pre>git clone https://github.com/ielinear-algebra/vectorlab-linalg.git
+cd vectorlab-linalg</pre>
+
+  <h3 style="break-before:page;margin-top:0">Step 3. Create a virtual environment</h3>
+  <p>This is a private folder for the packages the app needs, so they don't affect anything else on your computer. The second command switches it on.</p>
+  <div class="two">
+    <div><strong>Windows (PowerShell)</strong><pre>python -m venv .venv
+.venv\Scripts\activate</pre></div>
+    <div><strong>macOS and Linux</strong><pre>python3 -m venv .venv
+source .venv/bin/activate</pre></div>
+  </div>
+  <p>When it is on, the line in your terminal starts with <code>(.venv)</code>.</p>
+
+  <h3>Step 4. Install the packages</h3>
+  <pre>pip install -r requirements.txt</pre>
+  <p>This can take several minutes. It is done when you see a line that starts with <code>Successfully installed</code>.</p>
+
+  <h3>Step 5. Start the app</h3>
+  <pre>streamlit run app.py</pre>
+  <p>Your browser opens the app at <a href="http://localhost:8501">http://localhost:8501</a>. If it doesn't, type that address yourself. If the terminal asks for an email address the first time, leave it empty and press Enter.</p>
+
+  <h3>Stop the app, and start it again later</h3>
+  <p>Keep the terminal open while you use the app. To stop, click the terminal and press <strong>Ctrl + C</strong>. Next time you don't need to install anything. Open a terminal in the project folder and run:</p>
+  <div class="two">
+    <div><strong>Windows (PowerShell)</strong><pre>.venv\Scripts\activate
+streamlit run app.py</pre></div>
+    <div><strong>macOS and Linux</strong><pre>source .venv/bin/activate
+streamlit run app.py</pre></div>
+  </div>
+</section>
+
+<section>
+  <h2>4. Use Vector Operations</h2>
+  <p>Open it from the Home page button. Once you are on a tool page, the menu at the top switches between pages.</p>
+  <ol>
+    <li><strong>Choose an operation</strong> in the left sidebar.</li>
+    <li><strong>Turn on 3D mode</strong> if you want a z component. The cross product is always 3D.</li>
+    <li><strong>Type the vectors</strong> under Inputs and press Enter. Everything updates by itself.</li>
+    <li><strong>Read the answer</strong> in the red box in the sidebar, then follow Formula and Step by step to see how it was found.</li>
+    <li><strong>Explore the graph.</strong> In 3D, drag to rotate, scroll to zoom, and hover to read coordinates.</li>
+  </ol>
+  <figure><img src="images/vectors2d.png" alt="Vector addition of A (3, 2) and B (1, 4)"><figcaption>Vector addition with the starting values.</figcaption></figure>
+  <div class="note"><strong>Try it.</strong> The page starts with A = (3, 2) and B = (1, 4). Adding matching components gives A + B = (3 + 1, 2 + 4) = (4, 6). On the graph, the dashed lines show the same thing: place B at the tip of A, and it ends where the red arrow ends.</div>
+</section>
+
+<section>
+  <h3 style="margin-top:0">The eight operations</h3>
+  <p>The last column shows the answer for the starting values, so you can check that your copy works.</p>
+  <table>
+    <thead><tr><th>Operation</th><th>What it tells you</th><th>Starting answer</th></tr></thead>
+    <tr><td>Vector addition</td><td>Where you end up if you follow A, then B.</td><td class="nw">(4, 6)</td></tr>
+    <tr><td>Vector subtraction</td><td>The arrow from the tip of B to the tip of A.</td><td class="nw">(2, -2)</td></tr>
+    <tr><td>Scalar multiplication</td><td>A stretched or shrunk by a number k. A negative k flips its direction.</td><td class="nw">(6, 4), with k = 2</td></tr>
+    <tr><td>Dot product</td><td>One number for how much A and B point the same way. Zero means they are perpendicular.</td><td class="nw">11</td></tr>
+    <tr><td>Cross product</td><td>A 3D vector perpendicular to both A and B. Its length is the area of the parallelogram they form.</td><td class="nw">(0, -5, 10)</td></tr>
+    <tr><td>Vector magnitude</td><td>The length of A, plus the unit vector (same direction, length 1).</td><td class="nw">3.6056</td></tr>
+    <tr><td>Angle between two vectors</td><td>The angle from 0 to 180 degrees, also shown in radians.</td><td class="nw">42.27 degrees</td></tr>
+    <tr><td>Vector projection</td><td>The shadow of A on the line of B.</td><td class="nw">(0.6471, 2.5882)</td></tr>
+  </table>
+  <p>The cross product starts with A = (3, 2, 1) and B = (1, 4, 2). The others start in 2D.</p>
+  <figure style="width:82%;margin-inline:auto"><img src="images/vectors3d.png" alt="Cross product in 3D"><figcaption>The cross product. The last two boxes are 0, which confirms the result is perpendicular to A and B.</figcaption></figure>
+</section>
+
+<section>
+  <h2>5. Use Geometric Transformations</h2>
+  <ol>
+    <li><strong>Upload an image</strong> in the sidebar (PNG, JPG or WEBP), or keep the sample image.</li>
+    <li><strong>Choose a transformation,</strong> then move the sliders or pick an option under Parameters.</li>
+    <li><strong>Compare</strong> Original and Transformed. The red outline marks where the image was before; untick <strong>Show original frame</strong> to hide it.</li>
+    <li><strong>Scroll down</strong> to see the matrix, first in general form and then with your values.</li>
+  </ol>
+  <figure><img src="images/transform.png" alt="The sample image rotated by 45 degrees"><figcaption>The sample image rotated by 45 degrees. The letter F makes it easy to see which way the image turned.</figcaption></figure>
+</section>
+
+<section>
+  <h3 style="margin-top:0">The five transformations</h3>
+  <table>
+    <thead><tr><th>Transformation</th><th>What it does</th><th>What you can set</th></tr></thead>
+    <tr><td>Rotation</td><td>Turns the image around its center.</td><td>Angle from -360 to 360 degrees. Positive is counterclockwise.</td></tr>
+    <tr><td>Scaling</td><td>Makes it larger or smaller. Above 1 enlarges, below 1 shrinks.</td><td>x and y factors, each from 0.1 to 3.0.</td></tr>
+    <tr><td>Reflection</td><td>Mirrors the image.</td><td>Across the X-axis, the Y-axis or the line y = x.</td></tr>
+    <tr><td>Shearing</td><td>Slants the image, like pushing the top of a stack of paper.</td><td>Horizontal or vertical, with a factor k from -2.0 to 2.0.</td></tr>
+    <tr><td>Translation</td><td>Moves the image without changing its shape.</td><td>tx and ty, each from -300 to 300 pixels. Positive is right and up.</td></tr>
+  </table>
+  <figure style="width:78%;margin-inline:auto"><img src="images/matrix.png" alt="Rotation matrix in general form and with values"><figcaption>The matrix for a 45 degree rotation. Every point of the image is multiplied by it.</figcaption></figure>
+  <div class="note"><strong>Good to know.</strong> The origin is the center of the image, and y points up. The canvas grows so nothing is cut off, so a scaled image may look the same size on screen; compare it with the red outline. Large uploads are reduced to at most 700 pixels on the longer side.</div>
+</section>
+
+<section>
+  <h2>6. If something goes wrong</h2>
+  <table>
+    <thead><tr><th style="width:36%">What you see</th><th>What to do</th></tr></thead>
+    <tr><td><code>python</code> is not recognized, or the Microsoft Store opens</td><td>Install Python again with <strong>Add python.exe to PATH</strong> ticked, then open a new terminal.</td></tr>
+    <tr><td>PowerShell says running scripts is disabled on this system</td><td>Run the command below, then activate again. If it asks you to confirm, type Y and press Enter. It applies only to the terminal window you have open.<pre>Set-ExecutionPolicy -Scope Process Bypass</pre></td></tr>
+    <tr><td><code>streamlit</code> is not recognized, or command not found</td><td>The virtual environment is off. Repeat the activate command from step 3 and check for <code>(.venv)</code>. If it still fails, repeat step 4.</td></tr>
+    <tr><td><code>requirements.txt</code> or <code>app.py</code> can't be found</td><td>The terminal is in the wrong folder. Use <code>cd</code> to go to the folder that contains <code>app.py</code>.</td></tr>
+    <tr><td>The installation stops with a timeout or connection error</td><td>Check your internet connection and run the step 4 command again.</td></tr>
+    <tr><td>Nothing opens at localhost:8501</td><td>Check that the terminal is still open and running the app. If another program uses that port, Streamlit picks a different one, so use the Local URL shown in the terminal.</td></tr>
+    <tr><td>Vector A or B cannot be the zero vector for this operation</td><td>Angles need two nonzero vectors, and projection needs a nonzero B. Change at least one component.</td></tr>
+    <tr><td>This image could not be read</td><td>The file may be damaged. Try a different PNG or JPG.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>7. For people who want to change the project</h2>
+  <h3>What each file does</h3>
+  <table>
+    <tr><td class="nw"><code>app.py</code></td><td>Starts the app and sets up the page menu.</td></tr>
+    <tr><td class="nw"><code>landing.py</code>, <code>landing.html</code></td><td>The Home page.</td></tr>
+    <tr><td class="nw"><code>team.py</code>, <code>Photo/</code></td><td>Team names, roles, bios, links and photos.</td></tr>
+    <tr><td class="nw"><code>tools.py</code></td><td>The Vector Operations and Geometric Transformations pages.</td></tr>
+    <tr><td class="nw"><code>vector_ops.py</code></td><td>The vector math.</td></tr>
+    <tr><td class="nw"><code>transformations.py</code></td><td>The matrices, and how they are applied to images.</td></tr>
+    <tr><td class="nw"><code>plots.py</code></td><td>The 2D and 3D graphs.</td></tr>
+    <tr><td class="nw"><code>ui.py</code>, <code>.streamlit/config.toml</code></td><td>Colors and styling.</td></tr>
+    <tr><td class="nw"><code>assets/</code>, <code>vendor/</code></td><td>The university logo; fonts and animation libraries.</td></tr>
+    <tr><td class="nw"><code>requirements.txt</code></td><td>The list of packages to install.</td></tr>
+  </table>
+  <h3>Put your own copy online</h3>
+  <ol>
+    <li>Push the project to a GitHub repository of your own, including <code>Photo/</code> and <code>assets/</code>.</li>
+    <li>Sign in to <a href="https://share.streamlit.io">Streamlit Community Cloud</a> with GitHub and create a new app.</li>
+    <li>Select your repository and branch, set the main file to <code>app.py</code>, and deploy.</li>
+  </ol>
+  <p>After that, changes you push to the same branch on GitHub appear in the online app automatically.</p>
+</section>
+</body>
+</html>
