@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import streamlit as st
 
 import landing
@@ -18,3 +20,5 @@ pages = [
             url_path="geometric-transformations"),
 ]
 st.navigation(pages, position="top").run()
+pdf = Path(__file__).parent / "docs" / "VectorLab-User-Guide.pdf"
+st.sidebar.download_button("Download User Guide (PDF)", pdf.read_bytes(), "VectorLab-User-Guide.pdf", "application/pdf", icon=":material/download:")
